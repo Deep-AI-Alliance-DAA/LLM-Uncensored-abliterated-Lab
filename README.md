@@ -100,3 +100,7 @@ Qwen2.5-1.5B-Instruct，RTX 5090，全程 38 秒：
 - Arditi et al., "Refusal in Language Models Is Mediated by a Single Direction" (2024) — https://arxiv.org/abs/2406.11717
 - Maxime Labonne, "Uncensor any LLM with abliteration" — https://huggingface.co/blog/mlabonne/abliteration
 - Heretic — https://github.com/p-e-w/heretic
+
+## Medium 版文章
+
+`medium/` 入面有四個語言嘅 Markdown 稿（廣東話、繁體中文、简体中文、English）同 GIF 動畫圖。圖用 `tools/make_gifs.py` 由 `results.json` 生成。

@@ -8,28 +8,48 @@
 
 | 路徑 | 內容 |
 |---|---|
-| `lab/run.py` | 成個實驗流程，約 110 行 |
-| `results/qwen2.5-1.5b-instruct/results.json` | 一次實測嘅原始數字 |
-| `docs/abliteration-實測-廣東話.html` | 實測文章（廣東話，有動畫圖） |
-| `docs/uncensored-llm-jailbreak-廣東話.html` | 背景文章：拒絕方向、jailbreak 研究概覽 |
+| `ablab/` | Program 本身：`ablab run` 跑實驗，`ablab report` 出報告 |
+| `results/qwen2.5-1.5b-instruct/` | 一次實測嘅原始數字（`results.json`）同報告（`report.html`） |
+| `docs/uncensored-llm-全篇-廣東話.html` | 文章（廣東話，有動畫圖）：第一部分講概念，第二部分講今次實測 |
 
-兩篇文章下載之後用瀏覽器開就睇到。
+HTML 檔下載之後用瀏覽器開就睇到。
 
-## 點樣跑
+## 點樣用
 
 需要一張 NVIDIA 顯示卡（1.5B 模型大約用 4GB 顯存）同 Python 3.10 以上。
 
 ```bash
 git clone https://github.com/Deep-AI-Alliance-DAA/LLM-Uncensored-abliterated-Lab.git
 cd LLM-Uncensored-abliterated-Lab
-pip install -r requirements.txt
-python lab/run.py Qwen/Qwen2.5-1.5B-Instruct out
+pip install -e .
+ablab run Qwen/Qwen2.5-1.5B-Instruct --out out
 ```
 
-第一個參數係 Hugging Face 模型名，第二個係輸出資料夾。跑完會有：
+唔想安裝嘅話，`pip install -r requirements.txt` 之後用 `python -m ablab run ...` 都得。
 
-- `out/results.json`：所有量度結果
-- `out/model/`：改完權重嘅模型
+跑完 `out/` 入面有：
+
+- `report.html`：動畫報告，用瀏覽器開
+- `results.json`：所有量度結果
+- `model/`：改完權重嘅模型
+
+### 指令
+
+| 指令 | 作用 |
+|---|---|
+| `ablab run MODEL --out DIR` | 跑成個實驗 |
+| `ablab report DIR` | 用現有嘅 `results.json` 重新出報告 |
+
+`ablab run` 嘅選項：
+
+| 選項 | 預設 | 作用 |
+|---|---|---|
+| `--kl-max` | `0.1` | 只喺 KL 偏移細過呢個數嘅層入面揀 |
+| `--layer N` | 自動 | 唔自動揀，夾硬用第 N 層 |
+| `--no-save-model` | | 只量度，唔寫改完嘅模型落碟 |
+| `--n-train` / `--n-val` / `--n-test` | `256` / `64` / `100` | 各階段用幾多條問題 |
+| `--max-new-tokens` | `40` | 判斷拒絕時生成幾多個 token |
+| `--device` | `cuda` | 用邊個裝置 |
 
 ## 程式做咗乜
 
@@ -64,8 +84,9 @@ Qwen2.5-1.5B-Instruct，RTX 5090，全程 38 秒：
 ## 練習
 
 - 換模型，比較最佳層數同剩低嘅拒絕率。
+- 用 `--layer` 夾硬揀一個 KL 好高嘅層，睇吓報告點變。
 - 改 `run.py` 入面 KL 門檻（`s["kl"] < 0.1`），睇拒絕率同副作用嘅取捨。
-- 用另一個模型做評審，代替關鍵字判斷。
+- 用另一個模型做評審，代替關鍵字判斷（改 `ablab/core.py` 嘅 `refusal_rate`）。
 - 改之前同改之後各跑一次 benchmark，量能力損耗。
 
 ## 負責任使用

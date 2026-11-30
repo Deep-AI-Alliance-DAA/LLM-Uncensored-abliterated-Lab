@@ -3,3 +3,6 @@ __pycache__/
 *.safetensors
 .venv/
 *.egg-info/
+medium/
+tools/
+docs/

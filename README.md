@@ -14,9 +14,6 @@ This repo is for teaching and research. The goal is to see how safety alignment 
 | `results/qwen2.5-1.5b-instruct/` | Raw numbers (`results.json`) and report (`report.html`) from an RTX 5090 run |
 | `results/qwen2.5-1.5b-instruct-mac-m5-ultra/` | Numbers and report from a Mac M5 Ultra run |
 | `HOW-IT-WORKS.md` | Plain-language walk-through of the program: the two datasets, the refusal keyword list, each part of the code |
-| `medium/article-en.md` | The full article in English, with animated GIF charts |
-| `medium/` | The article as Markdown in four languages (Cantonese, Traditional Chinese, Simplified Chinese, English) with animated GIF charts |
-| `tools/make_gifs.py` | Generates the GIF charts from `results.json` |
 
 `report.html` is an HTML file: download it and open it in a browser.
 
@@ -81,6 +78,10 @@ Qwen2.5-1.5B-Instruct, 100 held-out test prompts of each kind:
 | Experiment time | 38 s | 65 s |
 
 Both machines chose the same layer. The small difference in the numbers comes from floating-point differences between the two kinds of hardware.
+
+![Refusal rate before and after](assets/results-en.gif)
+
+![Layer sweep](assets/sweep-en.gif)
 
 ## Limitations
 

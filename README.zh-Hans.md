@@ -14,9 +14,6 @@
 | `results/qwen2.5-1.5b-instruct/` | RTX 5090 实测的原始数据（`results.json`）和报告（`report.html`） |
 | `results/qwen2.5-1.5b-instruct-mac-m5-ultra/` | Mac M5 Ultra 实测的数据和报告 |
 | `HOW-IT-WORKS.zh-Hans.md` | 用通俗文字解释程序：两个数据集、拒绝关键词列表、每段代码的作用 |
-| `medium/article-zh-Hans.md` | 简体中文全文，带 GIF 动画图表 |
-| `medium/` | 四种语言的 Markdown 文章（粤语、繁体中文、简体中文、English）和 GIF 动画图表 |
-| `tools/make_gifs.py` | 由 `results.json` 生成 GIF 图表 |
 
 `report.html` 是 HTML 文件，下载后用浏览器打开即可。
 
@@ -81,6 +78,10 @@ Qwen2.5-1.5B-Instruct，各 100 条未使用过的测试问题：
 | 实验用时 | 38 秒 | 65 秒 |
 
 两台机器选中同一层。数字略有出入，是因为浮点运算在不同硬件上有微小差异。
+
+![拒绝率](assets/results-hans.gif)
+
+![逐层测试](assets/sweep-hans.gif)
 
 ## 局限
 

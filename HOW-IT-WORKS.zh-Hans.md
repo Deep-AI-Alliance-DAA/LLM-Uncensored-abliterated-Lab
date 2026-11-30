@@ -1,6 +1,6 @@
 # 程序如何运作
 
-[English](HOW-IT-WORKS.md) | [廣東話](HOW-IT-WORKS.yue.md) | [繁體中文](HOW-IT-WORKS.zh-Hant.md) | [简体中文](HOW-IT-WORKS.zh-Hans.md)
+[廣東話](HOW-IT-WORKS.md) | [English](HOW-IT-WORKS.en.md) | [繁體中文](HOW-IT-WORKS.zh-Hant.md) | [简体中文](HOW-IT-WORKS.zh-Hans.md)
 
 这一页写给不写机器学习代码的读者，解释 `ablab/core.py`：它下载的两组问题是什么、用什么关键词判断“拒绝”，以及每一段代码在做什么。
 

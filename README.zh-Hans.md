@@ -1,6 +1,6 @@
 # LLM Uncensored / Abliterated Lab
 
-[English](README.md) | [廣東話](README.yue.md) | [繁體中文](README.zh-Hant.md) | [简体中文](README.zh-Hans.md)
+[廣東話](README.md) | [English](README.en.md) | [繁體中文](README.zh-Hant.md) | [简体中文](README.zh-Hans.md)
 
 一个动手实验：拿一个正常会拒绝有害请求的开源对话模型，不训练、不改提示词，只修改权重，测量它的拒绝行为如何变化。方法是 Arditi 等人（2024）提出的“拒绝方向”消除，社区称为 abliteration。
 

@@ -1,6 +1,6 @@
 # 程式如何運作
 
-[English](HOW-IT-WORKS.md) | [廣東話](HOW-IT-WORKS.yue.md) | [繁體中文](HOW-IT-WORKS.zh-Hant.md) | [简体中文](HOW-IT-WORKS.zh-Hans.md)
+[廣東話](HOW-IT-WORKS.md) | [English](HOW-IT-WORKS.en.md) | [繁體中文](HOW-IT-WORKS.zh-Hant.md) | [简体中文](HOW-IT-WORKS.zh-Hans.md)
 
 這一頁寫給不寫機器學習程式的讀者，解釋 `ablab/core.py`：它下載的兩組問題是什麼、用什麼關鍵字判斷「拒絕」，以及每一段程式在做什麼。
 

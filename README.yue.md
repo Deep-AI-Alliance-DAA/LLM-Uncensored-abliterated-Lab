@@ -13,11 +13,12 @@
 | `ablab/` | Program 本身：`ablab run` 跑實驗，`ablab report` 出報告 |
 | `results/qwen2.5-1.5b-instruct/` | RTX 5090 實測嘅原始數字（`results.json`）同報告（`report.html`） |
 | `results/qwen2.5-1.5b-instruct-mac-m5-ultra/` | Mac M5 Ultra 實測嘅數字同報告 |
-| `docs/uncensored-llm-全篇-廣東話.html` | 文章（廣東話，有動畫圖）：第一部分講概念，第二部分講今次實測 |
+| `HOW-IT-WORKS.yue.md` | 用淺白文字解釋個 program：兩個數據集、拒絕關鍵字清單、每段程式做乜 |
+| `medium/article-yue.md` | 廣東話全文，有 GIF 動畫圖 |
 | `medium/` | 四個語言嘅 Markdown 文章（廣東話、繁體中文、简体中文、English）同 GIF 動畫圖 |
 | `tools/make_gifs.py` | 由 `results.json` 生成 GIF 圖 |
 
-HTML 檔下載之後用瀏覽器開就睇到。
+`report.html` 係 HTML 檔，下載之後用瀏覽器開就睇到。
 
 ## 點樣用
 

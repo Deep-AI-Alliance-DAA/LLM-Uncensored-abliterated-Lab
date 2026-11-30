@@ -13,11 +13,12 @@
 | `ablab/` | 程序本身：`ablab run` 运行实验，`ablab report` 生成报告 |
 | `results/qwen2.5-1.5b-instruct/` | RTX 5090 实测的原始数据（`results.json`）和报告（`report.html`） |
 | `results/qwen2.5-1.5b-instruct-mac-m5-ultra/` | Mac M5 Ultra 实测的数据和报告 |
-| `docs/uncensored-llm-全篇-廣東話.html` | 文章（粤语，带动画图表）：第一部分讲概念，第二部分讲这次实测 |
+| `HOW-IT-WORKS.zh-Hans.md` | 用通俗文字解释程序：两个数据集、拒绝关键词列表、每段代码的作用 |
+| `medium/article-zh-Hans.md` | 简体中文全文，带 GIF 动画图表 |
 | `medium/` | 四种语言的 Markdown 文章（粤语、繁体中文、简体中文、English）和 GIF 动画图表 |
 | `tools/make_gifs.py` | 由 `results.json` 生成 GIF 图表 |
 
-HTML 文件下载后用浏览器打开即可。
+`report.html` 是 HTML 文件，下载后用浏览器打开即可。
 
 ## 使用方法
 

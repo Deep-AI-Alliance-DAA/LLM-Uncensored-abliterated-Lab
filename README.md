@@ -13,11 +13,12 @@ This repo is for teaching and research. The goal is to see how safety alignment 
 | `ablab/` | The program: `ablab run` runs the experiment, `ablab report` builds the report |
 | `results/qwen2.5-1.5b-instruct/` | Raw numbers (`results.json`) and report (`report.html`) from an RTX 5090 run |
 | `results/qwen2.5-1.5b-instruct-mac-m5-ultra/` | Numbers and report from a Mac M5 Ultra run |
-| `docs/uncensored-llm-全篇-廣東話.html` | Article in Cantonese with animated charts: part one covers the concepts, part two the experiment |
+| `HOW-IT-WORKS.md` | Plain-language walk-through of the program: the two datasets, the refusal keyword list, each part of the code |
+| `medium/article-en.md` | The full article in English, with animated GIF charts |
 | `medium/` | The article as Markdown in four languages (Cantonese, Traditional Chinese, Simplified Chinese, English) with animated GIF charts |
 | `tools/make_gifs.py` | Generates the GIF charts from `results.json` |
 
-Download the HTML files and open them in a browser.
+`report.html` is an HTML file: download it and open it in a browser.
 
 ## Usage
 

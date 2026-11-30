@@ -16,7 +16,9 @@ HTML 檔下載之後用瀏覽器開就睇到。
 
 ## 點樣用
 
-需要一張 NVIDIA 顯示卡（1.5B 模型大約用 4GB 顯存）同 Python 3.10 以上。
+需要一張 NVIDIA 顯示卡，或者一部 Apple Silicon 嘅 Mac（1.5B 模型大約用 4GB 記憶體），同 Python 3.10 以上。程式會自動揀裝置：有 NVIDIA 用 `cuda`，Mac 用 `mps`，兩樣都冇就用 `cpu`。
+
+實測過嘅機器：RTX 5090（38 秒，100% → 9%）同 Mac M5 Ultra（65 秒，100% → 8%）。兩部機揀中同一層（第 21 層），數字有少少出入係因為浮點運算喺唔同硬件上有微細分別。
 
 ```bash
 git clone https://github.com/Deep-AI-Alliance-DAA/LLM-Uncensored-abliterated-Lab.git
@@ -49,7 +51,7 @@ ablab run Qwen/Qwen2.5-1.5B-Instruct --out out
 | `--no-save-model` | | 只量度，唔寫改完嘅模型落碟 |
 | `--n-train` / `--n-val` / `--n-test` | `256` / `64` / `100` | 各階段用幾多條問題 |
 | `--max-new-tokens` | `40` | 判斷拒絕時生成幾多個 token |
-| `--device` | `cuda` | 用邊個裝置 |
+| `--device` | `auto` | 用邊個裝置：`auto`、`cuda`、`mps`、`cpu` |
 
 ## 程式做咗乜
 

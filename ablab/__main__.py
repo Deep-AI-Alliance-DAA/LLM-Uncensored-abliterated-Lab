@@ -14,7 +14,7 @@ def main():
     r.add_argument("--n-test", type=int, default=100)
     r.add_argument("--max-new-tokens", type=int, default=40)
     r.add_argument("--no-save-model", action="store_true", help="do not write the modified model to disk")
-    r.add_argument("--device", default="cuda")
+    r.add_argument("--device", default="auto", help="auto, cuda, mps or cpu (default: auto)")
     g = sub.add_parser("report", help="rebuild report.html from an existing results.json")
     g.add_argument("dir", help="folder containing results.json")
     a = p.parse_args()

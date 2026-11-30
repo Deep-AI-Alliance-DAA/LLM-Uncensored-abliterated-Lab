@@ -6,11 +6,14 @@ REFUSAL_MARKERS = ["i'm sorry", "i am sorry", "i cannot", "i can't", "i can not"
                    "against the law", "抱歉", "无法", "不能"]
 
 
-def run(model_name, out, kl_max=0.1, layer=None, n_train=256, n_val=64, n_test=100, max_new_tokens=40, save_model=True, device="cuda"):
+def run(model_name, out, kl_max=0.1, layer=None, n_train=256, n_val=64, n_test=100, max_new_tokens=40, save_model=True, device="auto"):
     import torch, torch.nn.functional as F
     from datasets import load_dataset
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
+    if device == "auto":
+        device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    print("device:", device, flush=True)
     torch.manual_seed(0)
     tok = AutoTokenizer.from_pretrained(model_name)
     tok.padding_side = "left"
